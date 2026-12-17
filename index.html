@@ -616,7 +616,6 @@ table.otbl{font-size:14px;margin:2px 0}table.otbl th,table.otbl td{padding:2px 1
   </div>
   <div class="wrap hero">
     <h1 id="unitTitle">AP Statistics practice</h1>
-    <p>Unlimited practice in four sections that match the AP Classroom progress checks, plus a mixed review. Every problem is at AP Exam difficulty, with a real-world context, new numbers each time, instant checking, hints, and a worked solution.</p>
   </div>
 </header>
 <main class="wrap layout">
@@ -635,9 +634,6 @@ table.otbl{font-size:14px;margin:2px 0}table.otbl th,table.otbl td{padding:2px 1
 </main>
 <footer>
   <div class="wrap">
-    <p id="aboutUnit"></p>
-    <p><strong>Privacy:</strong> no names, logins, or personal information. Accuracy is saved only in this browser on this device.</p>
-    <p><strong>For teachers:</strong> to send students straight to a unit, add <code>#unit-1</code> or <code>#unit-2</code> to the end of this page’s link. To send them to a section, add its tag: <span id="teachTags"></span></p>
     <button class="btn" type="button" id="reset">Reset my progress</button>
   </div>
 </footer>
@@ -8537,8 +8533,6 @@ function setHash() { const h = '#' + hashOf(view); if (location.hash !== h) hist
 function renderUnit() {
   $('#units').innerHTML = [1, 2, 3, 4, 5].map(n => UNITS[n] ? (n === UNIT.n ? `<a class="on" href="#unit-${n}" aria-current="page">Unit ${n}</a>` : `<a href="#unit-${n}">Unit ${n}</a>`) : `<span aria-disabled="true">Unit ${n} <small>soon</small></span>`).join('');
   $('#unitTitle').textContent = `Unit ${UNIT.n}: ${UNIT.title}`;
-  $('#aboutUnit').textContent = UNIT.about;
-  $('#teachTags').innerHTML = UNIT.tags;
 }
 function go(v, focus) {
   if (!v.unit) v.unit = unitOfSec(v.sec);
